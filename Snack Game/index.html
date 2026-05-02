@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>VIPERION | Elite Snake Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Premium Snake Favicon (animated SVG vibe) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232DD4BF'/%3E%3Cstop offset='100%25' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='30' fill='url(%23grad)'/%3E%3Cpath d='M25 45 L40 35 L55 40 L65 50 L58 65 L42 70 L30 60 Z' fill='%231E293B'/%3E%3Ccircle cx='42' cy='50' r='4' fill='white'/%3E%3Ccircle cx='58' cy='50' r='4' fill='white'/%3E%3C/svg%3E">
+</head>
+<body class="dark">
+  <!-- Name Modal (with integrated theme toggle) -->
+  <div id="nameModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h1>⚡ VIPERION</h1>
+        <button id="modalThemeBtn" class="theme-switch">🌙 DARK</button>
+      </div>
+      <p class="modal-sub">Enter your callsign to begin</p>
+      <input type="text" id="playerName" class="name-input" placeholder="✦ LEGENDARY GAMER ✦" maxlength="16" autocomplete="off">
+      <button id="confirmName" class="enter-btn">▶ ENTER THE PIT</button>
+    </div>
+  </div>
+
+  <!-- Main Game UI -->
+  <div id="gameRoot" style="opacity:0; transition: opacity 0.5s ease;">
+    <div class="game-container">
+      <!-- Top Bar -->
+      <div class="game-header">
+        <div class="player-badge" id="playerTag">🐍 INITIALIZING</div>
+        <div class="score-panel">
+          <div class="score-item">
+            <span>🍎 SCORE</span>
+            <p id="gameScore">0</p>
+          </div>
+          <div class="score-item">
+            <span>🏆 BEST</span>
+            <p id="gameHigh">0</p>
+          </div>
+        </div>
+        <button id="mainThemeBtn" class="theme-switch">🌙 DARK</button>
+      </div>
+
+      <!-- Canvas Area -->
+      <div class="canvas-wrapper">
+        <canvas id="snakeCanvas" width="600" height="600"></canvas>
+      </div>
+
+      <!-- Control Bar with Modern Difficulty -->
+      <div class="control-bar">
+        <button class="ctrl-btn" id="startBtn">▶ START</button>
+        <button class="ctrl-btn" id="pauseBtn">⏸ PAUSE</button>
+        <button class="ctrl-btn" id="restartBtn">🔄 RESTART</button>
+        <button class="ctrl-btn" id="guideBtn">📘 GUIDE</button>
+        <div class="difficulty-wrapper">
+          <span class="diff-label">⚡ DIFFICULTY</span>
+          <select id="difficulty" class="modern-select">
+            <option value="easy">🌿 EASY</option>
+            <option value="medium" selected>⚡ MEDIUM</option>
+            <option value="hard">🔥 INSANE</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Mobile Direction Pad -->
+      <div class="mobile-dpad" id="dpad">
+        <button class="dpad-btn" data-dir="up">▲</button>
+        <button class="dpad-btn" data-dir="left">◀</button>
+        <button class="dpad-btn" data-dir="down">▼</button>
+        <button class="dpad-btn" data-dir="right">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copyright Footer - Outside Box with Animation -->
+  <div class="copyright-footer">
+    <div class="copyright-content">
+      <span class="copyright-icon">🐍</span>
+      <span>VIPERION — Elite Snake Arena</span>
+      <span class="copyright-divider">|</span>
+      <span>© 2026 Developed by MitSoni | All Rights Reserved</span>
+      <span class="copyright-icon">⚡</span>
+    </div>
+  </div>
+
+  <!-- Guide Modal -->
+  <div id="guideModal" class="guide-overlay">
+    <div class="guide-card">
+      <h3>📖 SERPENT CODE</h3>
+      <ul>
+        <li>← ↑ ↓ → or swipe on canvas</li>
+        <li>🍎 Eat food → +10 & grow</li>
+        <li>💀 Wall / Self-collision = Game Over</li>
+        <li>⚡ Difficulty changes speed</li>
+        <li>🎮 Press SPACE to pause</li>
+      </ul>
+      <button id="closeGuide">PLAY NOW</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
